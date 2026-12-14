@@ -1,0 +1,70 @@
+<div class="reportes-container">
+    <div class="clientes-header">
+        <div>
+            <h3 style="color: var(--texto-titulo); font-size: 24px;"><i class="fas fa-chart-pie"></i> Reporte Financiero</h3>
+            <p style="color: var(--texto-normal); font-size: 14px;">Resumen claro de tu flujo de caja: cuánto entra y cuánto sale.</p>
+        </div>
+        <div style="display: flex; gap: 10px;">
+            <button class="btn-nuevo" onclick="imprimirReporte()">
+                <i class="fas fa-print"></i> Imprimir Reporte
+            </button>
+        </div>
+    </div>
+
+    <!-- Resumen Visual -->
+    <div class="resumen-visual mt-15">
+        <div class="tarjetas-resumen">
+            <div class="resumen-card ingresos">
+                <div class="icono"><i class="fas fa-arrow-circle-up"></i></div>
+                <div>
+                    <p>Entradas (Ingresos)</p>
+                    <h3 id="rep-ingresos">C$ 0.00</h3>
+                </div>
+            </div>
+            
+            <div class="resumen-card egresos">
+                <div class="icono"><i class="fas fa-arrow-circle-down"></i></div>
+                <div>
+                    <p>Salidas (Gastos)</p>
+                    <h3 id="rep-egresos">C$ 0.00</h3>
+                </div>
+            </div>
+            
+            <div class="resumen-card balance">
+                <div class="icono"><i class="fas fa-wallet"></i></div>
+                <div>
+                    <p>Balance (Ganancia)</p>
+                    <h3 id="rep-ganancia">C$ 0.00</h3>
+                </div>
+            </div>
+        </div>
+        
+        <div class="barra-proporcion-container">
+            <p style="margin-bottom: 12px; font-size: 14px; color: var(--texto-titulo); font-weight: 700;">
+                Relación gráfica de Entradas vs Salidas
+            </p>
+            <div class="barra-fondo">
+                <div id="barra-ingresos" class="barra-verde" style="width: 50%;" title="Ingresos"></div>
+                <div id="barra-egresos" class="barra-roja" style="width: 50%;" title="Egresos"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Historial Detallado -->
+    <div class="tabla-container mt-15">
+        <h4 style="margin-bottom: 15px; color: var(--texto-titulo); font-size: 18px;"><i class="fas fa-list-ul"></i> Historial de Movimientos</h4>
+        <table class="table-venta">
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Descripción</th>
+                    <th>Tipo</th>
+                    <th>Monto</th>
+                </tr>
+            </thead>
+            <tbody id="tabla-reportes-body">
+                <tr><td colspan="4" style="text-align: center;">Cargando reporte...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,159 @@
+<div class="clientes-container">
+    <!-- Encabezado y Resumen -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 15px;">
+        <div>
+            <h2 style="margin: 0; color: #1E293B;"><i class="fas fa-shield-alt" style="color: #2563EB;"></i> Módulo de Seguros y Pólizas</h2>
+            <p style="margin: 4px 0 0 0; color: #64748B; font-size: 14px;">Control de emisión de seguros, vigencia, vehículos y comisiones</p>
+        </div>
+        <button class="btn-cobrar" style="width: auto; padding: 10px 20px;" onclick="mostrarFormularioSeguro(false)">
+            <i class="fas fa-plus-circle"></i> Emitir Nueva Póliza
+        </button>
+    </div>
+
+    <!-- Tarjetas de Resumen Rápido -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 20px;">
+        <div style="background: white; padding: 16px; border-radius: 12px; border-left: 4px solid #2563EB; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
+            <span style="font-size: 12px; color: #64748B; font-weight: 600;">PÓLIZAS ACTIVAS</span>
+            <h3 id="seg-total-activas" style="margin: 5px 0 0 0; font-size: 22px; color: #1E293B;">0</h3>
+        </div>
+        <div style="background: white; padding: 16px; border-radius: 12px; border-left: 4px solid #F59E0B; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
+            <span style="font-size: 12px; color: #64748B; font-weight: 600;">POR VENCER (30 DÍAS)</span>
+            <h3 id="seg-total-vencer" style="margin: 5px 0 0 0; font-size: 22px; color: #F59E0B;">0</h3>
+        </div>
+        <div style="background: white; padding: 16px; border-radius: 12px; border-left: 4px solid #10B981; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
+            <span style="font-size: 12px; color: #64748B; font-weight: 600;">TOTAL COMISIONES</span>
+            <h3 id="seg-total-comisiones" style="margin: 5px 0 0 0; font-size: 22px; color: #10B981;">C$ 0.00</h3>
+        </div>
+    </div>
+
+    <div class="clientes-content" style="display: grid; grid-template-columns: 1fr; gap: 20px;">
+        <!-- Tabla de Pólizas -->
+        <div style="background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+                <thead>
+                    <tr style="border-bottom: 2px solid #E2E8F0; text-align: left; color: #475569;">
+                        <th style="padding: 12px;">Póliza / Aseguradora</th>
+                        <th style="padding: 12px;">Cliente / Cédula</th>
+                        <th style="padding: 12px;">Teléfono</th>
+                        <th style="padding: 12px;">Vehículo / Placa</th>
+                        <th style="padding: 12px;">Inicio / Vencimiento</th>
+                        <th style="padding: 12px;">Precio / Comisión</th>
+                        <th style="padding: 12px;">Estado</th>
+                        <th style="padding: 12px;">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-seguros-body">
+                    <tr><td colspan="8" style="text-align: center; padding: 20px;">Cargando pólizas...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Formulario Lateral de Póliza -->
+        <div id="panel-formulario-seguro" style="display: none; background: white; padding: 22px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
+            <h3 id="titulo-form-seguro" style="margin-top: 0; color: #1E293B; border-bottom: 1px solid #E2E8F0; padding-bottom: 10px;">Emitir Póliza</h3>
+            
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+                <div>
+                    <label style="font-size: 12px; font-weight: bold; color: #475569;">Cliente *</label>
+                    <select id="seg-cliente" onchange="autocompletarDatosClienteSeguro()" style="width: 100%; padding: 9px; border: 1px solid #CBD5E1; border-radius: 8px;">
+                        <option value="">-- Seleccione un Cliente --</option>
+                    </select>
+                </div>
+
+                <!-- Cédula y Teléfono del Cliente -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div>
+                        <label style="font-size: 12px; font-weight: bold; color: #475569;">Número de Cédula *</label>
+                        <input type="text" id="seg-cedula" placeholder="001-000000-0000A" style="width: 100%; padding: 9px; border: 1px solid #CBD5E1; border-radius: 8px; text-transform: uppercase;">
+                    </div>
+                    <div>
+                        <label style="font-size: 12px; font-weight: bold; color: #475569;">Teléfono del Cliente *</label>
+                        <input type="text" id="seg-telefono" placeholder="8888-8888" style="width: 100%; padding: 9px; border: 1px solid #CBD5E1; border-radius: 8px;">
+                    </div>
+                </div>
+
+                <!-- Placa y Tipo de Vehículo -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div>
+                        <label style="font-size: 12px; font-weight: bold; color: #475569;">Placa del Vehículo *</label>
+                        <input type="text" id="seg-placa" placeholder="M 123456" style="width: 100%; padding: 9px; border: 1px solid #CBD5E1; border-radius: 8px; text-transform: uppercase;">
+                    </div>
+                    <div>
+                        <label style="font-size: 12px; font-weight: bold; color: #475569;">Tipo de Vehículo *</label>
+                        <select id="seg-tipo-vehiculo" style="width: 100%; padding: 9px; border: 1px solid #CBD5E1; border-radius: 8px;">
+                            <option value="Sedán">Sedán</option>
+                            <option value="Moto">Moto</option>
+                            <option value="Camioneta">Camioneta</option>
+                            <option value="Furgón">Furgón</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Póliza y Aseguradora -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div>
+                        <label style="font-size: 12px; font-weight: bold; color: #475569;">N° de Póliza *</label>
+                        <input type="text" id="seg-poliza" placeholder="POL-0001" style="width: 100%; padding: 9px; border: 1px solid #CBD5E1; border-radius: 8px; text-transform: uppercase;">
+                    </div>
+                    <div>
+                        <label style="font-size: 12px; font-weight: bold; color: #475569;">Aseguradora *</label>
+                        <select id="seg-aseguradora" style="width: 100%; padding: 9px; border: 1px solid #CBD5E1; border-radius: 8px;">
+                            <option value="ASSA">ASSA</option>
+                            <option value="INISER">INISER</option>
+                            <option value="Seguros América">Seguros América</option>
+                            <option value="Seguros LAFISE">Seguros LAFISE</option>
+                            <option value="MAPFRE">MAPFRE</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label style="font-size: 12px; font-weight: bold; color: #475569;">Tipo de Cobertura</label>
+                    <select id="seg-cobertura" style="width: 100%; padding: 9px; border: 1px solid #CBD5E1; border-radius: 8px;">
+                        <option value="Seguro Obligatorio (R.C.)">Seguro Obligatorio (R.C.)</option>
+                        <option value="Cobertura Amplia / Full">Cobertura Amplia / Full</option>
+                        <option value="Daños a Terceros">Daños a Terceros</option>
+                    </select>
+                </div>
+
+                <!-- Fecha de Inicio y Vencimiento -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div>
+                        <label style="font-size: 12px; font-weight: bold; color: #475569;">Fecha Inicio de Póliza *</label>
+                        <input type="date" id="seg-fecha-inicio" onchange="calcularVencimientoSeguro()" style="width: 100%; padding: 9px; border: 1px solid #CBD5E1; border-radius: 8px;">
+                    </div>
+                    <div>
+                        <label style="font-size: 12px; font-weight: bold; color: #475569;">Fecha de Vencimiento *</label>
+                        <input type="date" id="seg-fecha-vencimiento" style="width: 100%; padding: 9px; border: 1px solid #CBD5E1; border-radius: 8px;">
+                    </div>
+                </div>
+
+                <!-- Precio, Comisión x Seguro y Método de Pago -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div>
+                        <label style="font-size: 12px; font-weight: bold; color: #475569;">Precio Póliza (C$) *</label>
+                        <input type="number" step="0.01" id="seg-precio" placeholder="0.00" style="width: 100%; padding: 9px; border: 1px solid #CBD5E1; border-radius: 8px;">
+                    </div>
+                    <div>
+                        <label style="font-size: 12px; font-weight: bold; color: #10B981;">Comisión x Seguro (C$) *</label>
+                        <input type="number" step="0.01" id="seg-comision" placeholder="0.00" style="width: 100%; padding: 9px; border: 1px solid #10B981; border-radius: 8px; background: #ECFDF5;">
+                    </div>
+                </div>
+
+                <div>
+                    <label style="font-size: 12px; font-weight: bold; color: #475569;">Método de Pago</label>
+                    <select id="seg-metodo-pago" style="width: 100%; padding: 9px; border: 1px solid #CBD5E1; border-radius: 8px;">
+                        <option value="Efectivo">Efectivo</option>
+                        <option value="Tarjeta">Tarjeta</option>
+                        <option value="Transferencia">Transferencia</option>
+                    </select>
+                </div>
+
+                <div style="display: flex; gap: 10px; margin-top: 10px;">
+                    <button onclick="ocultarFormularioSeguro()" style="flex: 1; padding: 10px; border: none; background: #F1F5F9; color: #475569; border-radius: 8px; cursor: pointer; font-weight: bold;">Cancelar</button>
+                    <button onclick="guardarSeguro()" class="btn-cobrar" style="flex: 1; padding: 10px;">Guardar Póliza</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

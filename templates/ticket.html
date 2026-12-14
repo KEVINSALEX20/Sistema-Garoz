@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ticket de Venta</title>
+    <style>
+        body { font-family: 'Courier New', Courier, monospace; width: 300px; margin: 0 auto; padding: 10px; background: #fff; color: #000; }
+        .text-center { text-align: center; }
+        .text-right { text-align: right; }
+        .divider { border-bottom: 1px dashed #000; margin: 10px 0; }
+        table { width: 100%; font-size: 12px; border-collapse: collapse; }
+        th, td { padding: 4px 0; text-align: left; }
+        .totales { font-size: 14px; font-weight: bold; }
+        @media print { body { width: 100%; margin: 0; padding: 0; } .no-print { display: none; } }
+    </style>
+</head>
+<body>
+    <div class="text-center">
+        <h3>LUBRICENTRO GAROZ</h3>
+        <p>Fecha: <span id="ticket-fecha"></span></p>
+    </div>
+    <div class="divider"></div>
+    <p>Cliente: <span id="ticket-cliente"></span></p>
+    <p>Método de Pago: <span id="ticket-pago"></span></p>
+    <div class="divider"></div>
+    <table>
+        <thead><tr><th>CANT</th><th>DESC</th><th class="text-right">IMP</th></tr></thead>
+        <tbody id="ticket-items"></tbody>
+    </table>
+    <div class="divider"></div>
+    <table>
+        <tr><td>SUBTOTAL:</td><td class="text-right" id="ticket-subtotal">C$ 0.00</td></tr>
+        <tr><td>IVA (15%):</td><td class="text-right" id="ticket-iva">C$ 0.00</td></tr>
+        <tr class="totales"><td>TOTAL:</td><td class="text-right" id="ticket-total">C$ 0.00</td></tr>
+    </table>
+    <div class="divider"></div>
+    <div class="text-center">
+        <p>¡Gracias por su preferencia!</p>
+        <p><em>INSERTAR FRASE GENERICA O ALGO NO SE</em></p>
+    </div>
+    <div class="text-center no-print" style="margin-top: 20px;">
+        <button onclick="window.print()" style="padding: 10px 20px; font-weight: bold; cursor: pointer;">Imprimir de nuevo</button>
+        <button onclick="window.close()" style="padding: 10px 20px; cursor: pointer;">Cerrar Ventana</button>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const datosStr = localStorage.getItem('ultimoTicket');
+            if (datosStr) {
+                const datos = JSON.parse(datosStr);
+                document.getElementById('ticket-fecha').textContent = new Date().toLocaleString('es-ES');
+                document.getElementById('ticket-cliente').textContent = datos.cliente;
+                document.getElementById('ticket-pago').textContent = datos.metodoPago;
+                const tbody = document.getElementById('ticket-items');
+                let subtotal = 0;
+                datos.items.forEach(item => {
+                    const tr = document.createElement('tr');
+                    const totalItem = item.precio * item.cantidad;
+                    subtotal += totalItem;
+                    tr.innerHTML = `<td>${item.cantidad}</td><td>${item.nombre.substring(0, 16)}</td><td class="text-right">${totalItem.toFixed(2)}</td>`;
+                    tbody.appendChild(tr);
+                });
+                const iva = subtotal * 0.15;
+                const total = subtotal + iva;
+                document.getElementById('ticket-subtotal').textContent = `C$ ${subtotal.toFixed(2)}`;
+                document.getElementById('ticket-iva').textContent = `C$ ${iva.toFixed(2)}`;
+                document.getElementById('ticket-total').textContent = `C$ ${total.toFixed(2)}`;
+                setTimeout(() => { window.print(); }, 500);
+            } else {
+                document.body.innerHTML = "<h3 style='text-align:center;'>No hay datos para imprimir.</h3>";
+            }
+        });
+    </script>
+</body>
+</html>

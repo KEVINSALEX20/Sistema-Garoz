@@ -1,0 +1,312 @@
+<style>
+    /* NUEVA ESTRUCTURA TIPO E-COMMERCE (FULL WIDTH HERO) */
+    .dashboard-container {
+        display: flex;
+        flex-direction: column;
+        padding-bottom: 30px;
+    }
+
+    /* 1. CARRUSEL GIGANTE (HERO BANNER) */
+    .hero-wrapper {
+        position: relative;
+        width: 100%;
+        height: 380px;
+        background: linear-gradient(135deg, #1E3A8A 0%, #3B82F6 100%);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 10px 25px rgba(37, 99, 235, 0.2);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .carousel-slide {
+        display: none;
+        width: 100%;
+        height: 100%;
+        padding: 40px 70px; /* Un poco más de padding lateral para dar espacio a las flechas */
+        animation: fadeEffect 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        align-items: center;
+        justify-content: space-between;
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 2;
+        color: white;
+        box-sizing: border-box;
+    }
+    
+    .carousel-slide.active {
+        display: flex;
+    }
+
+    .carousel-content {
+        flex: 1;
+        max-width: 55%;
+        z-index: 3;
+    }
+
+    .carousel-tag {
+        background: rgba(255, 255, 255, 0.2);
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 20px;
+        backdrop-filter: blur(5px);
+    }
+
+    .carousel-main {
+        font-size: 42px;
+        font-weight: 800;
+        margin: 0 0 15px 0;
+        line-height: 1.1;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .carousel-desc {
+        font-size: 16px;
+        color: #E0E7FF;
+        line-height: 1.6;
+        font-weight: 500;
+    }
+
+    .hero-image-container {
+        position: relative;
+        width: 40%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 3;
+    }
+
+    .slide-product-img {
+        max-width: 100%;
+        max-height: 260px;
+        object-fit: contain;
+        filter: drop-shadow(0 20px 30px rgba(0,0,0,0.4));
+        transform: scale(1.1);
+    }
+
+    .carousel-bg-icon {
+        font-size: 220px;
+        color: rgba(255,255,255,0.06);
+        position: absolute;
+        right: 5%;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 1;
+        pointer-events: none;
+    }
+
+    .carousel-indicators {
+        position: absolute;
+        bottom: 25px;
+        left: 70px;
+        display: flex;
+        gap: 10px;
+        z-index: 10;
+    }
+
+    .dot { width: 35px; height: 5px; background: rgba(255,255,255,0.3); cursor: pointer; transition: all 0.3s ease; border-radius: 3px;}
+    .dot.active { background: white; width: 55px; box-shadow: 0 0 10px rgba(255,255,255,0.5); }
+
+    /* FLECHAS DE NAVEGACIÓN MANUAL */
+    .carousel-btn {
+        position: absolute;
+        top: 40%; /* Ligeramente arriba del centro por las tarjetas flotantes */
+        transform: translateY(-50%);
+        background: rgba(255, 255, 255, 0.15);
+        color: white;
+        border: none;
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        font-size: 18px;
+        cursor: pointer;
+        z-index: 10;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(5px);
+    }
+    
+    .carousel-btn:hover {
+        background: rgba(255, 255, 255, 0.4);
+        color: var(--texto-titulo);
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        transform: translateY(-50%) scale(1.1);
+    }
+    
+    .carousel-prev { left: 15px; }
+    .carousel-next { right: 15px; }
+
+    /* 2. FILA HORIZONTAL DE MÉTRICAS */
+    .metrics-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        margin-top: -50px; 
+        padding: 0 40px;
+        position: relative;
+        z-index: 10;
+    }
+
+    .dash-card {
+        background: var(--fondo-tarjeta);
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        border: 1px solid var(--bordes);
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .dash-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+        border-color: var(--color-primario);
+    }
+
+    .dash-icon { width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0; }
+    .icon-verde { background: #ECFDF5; color: var(--color-exito); }
+    .icon-azul { background: #EFF6FF; color: var(--color-primario); }
+    .icon-naranja { background: #FFFBEB; color: var(--color-acento); }
+
+    .dash-info p { margin: 0; font-size: 12px; color: var(--texto-normal); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;}
+    .dash-info h3 { margin: 5px 0 0 0; font-size: 28px; color: var(--texto-titulo); font-weight: 800;}
+
+    /* 3. PANELES DE ALERTAS */
+    .alerts-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        margin-top: 30px;
+    }
+
+    .alert-panel {
+        background: var(--fondo-tarjeta);
+        padding: 25px;
+        border-radius: 12px;
+        border: 1px solid var(--bordes);
+        box-shadow: var(--sombra-suave);
+    }
+
+    .alert-panel h4 {
+        margin: 0 0 20px 0;
+        font-size: 16px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid var(--bordes);
+    }
+
+    @keyframes fadeEffect { from {opacity: 0; transform: translateY(15px);} to {opacity: 1; transform: translateY(0);} }
+</style>
+
+<div class="dashboard-container">
+    
+    <!-- 1. SECCIÓN HERO (CARRUSEL GIGANTE) -->
+    <div class="hero-wrapper">
+        
+        <!-- Flechas de navegación -->
+        <button class="carousel-btn carousel-prev" onclick="cambiarSlide(-1)" title="Anterior"><i class="fas fa-chevron-left"></i></button>
+        <button class="carousel-btn carousel-next" onclick="cambiarSlide(1)" title="Siguiente"><i class="fas fa-chevron-right"></i></button>
+
+        <!-- Slide 1: Bienvenida -->
+        <div class="carousel-slide active" id="slide-1">
+            <i class="fas fa-store carousel-bg-icon"></i>
+            <div class="carousel-content">
+                <div class="carousel-tag"><i class="fas fa-hand-paper"></i> Inicio de Sistema</div>
+                <h2 class="carousel-main">Buen turno, <span id="banner-nombre-usuario" style="color: #FCD34D;">Equipo</span>.</h2>
+                <p class="carousel-desc">Bienvenido al centro operativo de GaroZ. Aquí encontrarás el resumen financiero y las alertas de inventario en tiempo real.</p>
+            </div>
+        </div>
+
+        <!-- Slide 2: Producto Estrella (Con Imagen Grande) -->
+        <div class="carousel-slide" id="slide-2">
+            <i class="fas fa-box-open carousel-bg-icon" id="car-prod-icon"></i>
+            <div class="carousel-content">
+                <div class="carousel-tag" style="background: rgba(245, 158, 11, 0.2); color: #FCD34D;"><i class="fas fa-fire"></i> Mayor Demanda</div>
+                <h2 class="carousel-main" id="car-prod-nombre">Cargando...</h2>
+                <p class="carousel-desc">Este artículo registra el mayor volumen de rotación y ventas durante el periodo actual en la tienda.</p>
+            </div>
+            <div class="hero-image-container">
+                <img id="car-prod-img" src="" class="slide-product-img" style="display: none;">
+            </div>
+        </div>
+        
+        <!-- Slide 3: Rendimiento Mensual -->
+        <div class="carousel-slide" id="slide-3">
+            <i class="fas fa-chart-line carousel-bg-icon"></i>
+            <div class="carousel-content">
+                <div class="carousel-tag" style="background: rgba(16, 185, 129, 0.2); color: #6EE7B7;"><i class="fas fa-wallet"></i> Reporte Financiero</div>
+                <h2 class="carousel-main" id="car-rendimiento">C$ 0.00</h2>
+                <p class="carousel-desc">Este es el total de ingresos brutos acumulados durante el mes en curso.</p>
+            </div>
+        </div>
+        
+        <div class="carousel-indicators">
+            <span class="dot active" onclick="currentSlide(1)"></span>
+            <span class="dot" onclick="currentSlide(2)"></span>
+            <span class="dot" onclick="currentSlide(3)"></span>
+        </div>
+    </div>
+
+    <!-- 2. FILA DE MÉTRICAS FLOTANTES -->
+    <div class="metrics-row">
+        <div class="dash-card">
+            <div class="dash-icon icon-verde"><i class="fas fa-money-bill-wave"></i></div>
+            <div class="dash-info"><p>Ventas de Hoy</p><h3 id="dash-ventas">C$ 0.00</h3></div>
+        </div>
+        <div class="dash-card">
+            <div class="dash-icon icon-azul"><i class="fas fa-users"></i></div>
+            <div class="dash-info"><p>Clientes Activos</p><h3 id="dash-clientes">0</h3></div>
+        </div>
+        <div class="dash-card">
+            <div class="dash-icon icon-naranja"><i class="fas fa-tools"></i></div>
+            <div class="dash-info"><p>Servicios Hoy</p><h3 id="dash-servicios">0</h3></div>
+        </div>
+    </div>
+    
+<!-- 3. PANELES DE TABLAS INFERIORES -->
+    <div class="alerts-row">
+        <!-- Stock -->
+        <div class="alert-panel">
+            <h4 style="color: var(--color-peligro); margin: 0 0 20px 0; font-size: 16px; font-weight: 700; padding-bottom: 15px; border-bottom: 1px solid var(--bordes);">
+                <i class="fas fa-exclamation-triangle"></i> Reponer Stock Pronto
+            </h4>
+            <div class="tabla-container" style="box-shadow: none; padding: 0; max-height: 250px; overflow-y: auto; border: none;">
+                <table class="table-venta">
+                    <thead style="position: sticky; top: 0; background: var(--fondo-tarjeta);">
+                        <tr><th>Producto</th><th>Stock Actual</th><th>Mínimo</th></tr>
+                    </thead>
+                    <tbody id="tabla-alertas-body"><tr><td colspan="3" style="text-align: center;">Cargando...</td></tr></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Mantenimientos -->
+        <div class="alert-panel">
+            <h4 style="color: var(--color-acento); margin: 0 0 20px 0; font-size: 16px; font-weight: 700; padding-bottom: 15px; border-bottom: 1px solid var(--bordes);">
+                <i class="fas fa-tools"></i> Mantenimientos Próximos
+            </h4>
+            <div class="tabla-container" style="box-shadow: none; padding: 0; max-height: 250px; overflow-y: auto; border: none;">
+                <table class="table-venta">
+                    <thead style="position: sticky; top: 0; background: var(--fondo-tarjeta);">
+                        <tr><th>Cliente / Placa</th><th>Teléfono</th><th>Vencimiento</th></tr>
+                    </thead>
+                    <tbody id="tabla-mantenimientos-body"><tr><td colspan="3" style="text-align: center;">Cargando...</td></tr></tbody>
+                </table>
+            </div>
+        </div>
+    </div>

@@ -1,0 +1,81 @@
+<div class="clientes-container">
+    <div class="clientes-header">
+        <div>
+            <h3><i class="fas fa-users"></i> Clientes & Vehículos</h3>
+            <p class="text-muted">Registro de clientes y sus vehículos para facturación.</p>
+        </div>
+        <button class="btn-nuevo" onclick="mostrarFormularioCliente()">
+            <i class="fas fa-plus"></i> Nuevo Registro
+        </button>
+    </div>
+    
+    <div class="clientes-content">
+        <!-- Izquierda: Tabla de Clientes -->
+        <div class="tabla-container">
+            <table class="table-venta">
+                <thead>
+                    <tr>
+                        <th>Cliente</th>
+                        <th>Vehículo (Placa / Marca)</th>
+                        <th style="text-align: center;">Kilometraje</th>
+                        <th>Teléfono</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-clientes-body">
+                    <tr><td colspan="5" style="text-align: center;">Cargando clientes...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Derecha: Formulario de Registro (Oculto por defecto) -->
+        <div class="formulario-container" id="panel-formulario-cliente" style="display: none;">
+            <h4 id="titulo-form-cliente" style="margin-bottom: 15px; color: #2C3E50; border-bottom: 2px solid #3498DB; padding-bottom: 5px;">Nuevo Registro</h4>
+            
+            <h5 style="color: #7F8C8D; margin: 10px 0 5px 0;"><i class="fas fa-user"></i> Datos del Cliente</h5>
+            <input type="text" id="cli-nombre" placeholder="Nombre Completo *" class="input-form">
+            <div style="display: flex; gap: 10px;">
+                <input type="text" id="cli-telefono" placeholder="Teléfono" class="input-form">
+                <input type="text" id="cli-identificacion" placeholder="Cédula / RUC" class="input-form">
+            </div>
+            <textarea id="cli-direccion" placeholder="Dirección" class="input-form" style="resize: vertical; min-height: 50px;"></textarea>
+            
+            <h5 style="color: #7F8C8D; margin: 15px 0 5px 0;"><i class="fas fa-car"></i> Datos del Vehículo</h5>
+            <input type="text" id="cli-placa" placeholder="Placa del Vehículo *" class="input-form" style="text-transform: uppercase; font-weight: bold; font-size: 16px;">
+            <input type="text" id="cli-marca" placeholder="Marca y Modelo (Ej: Toyota Yaris)" class="input-form">
+            <div style="display: flex; gap: 10px;">
+                <input type="number" id="cli-anio" placeholder="Año" class="input-form">
+                <input type="number" id="cli-km" placeholder="Kilometraje Actual" class="input-form">
+            </div>
+            
+            <div class="panel-botones mt-15">
+                <button class="btn-cancelar" onclick="ocultarFormularioCliente()"><i class="fas fa-times"></i> Cancelar</button>
+                <button class="btn-guardar" onclick="guardarCliente()"><i class="fas fa-save"></i> Guardar</button>
+            </div>
+        </div>
+
+        <!-- Panel de Historial Clínico (Oculto por defecto) -->
+        <div class="formulario-container" id="panel-historial-cliente" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #3498DB; padding-bottom: 5px; margin-bottom: 15px;">
+                <h4 style="color: #2C3E50; margin: 0;"><i class="fas fa-clipboard-list"></i> Historial del Vehículo</h4>
+                <button onclick="ocultarHistorialCliente()" style="background: none; border: none; color: #E74C3C; font-size: 18px; cursor: pointer;"><i class="fas fa-times"></i></button>
+            </div>
+            
+            <div id="contenido-historial" style="max-height: 400px; overflow-y: auto;">
+                <table class="table-venta">
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Detalle (Servicio/Repuesto)</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-historial-body">
+                        <!-- El historial se inyectará aquí -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>

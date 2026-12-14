@@ -1,0 +1,117 @@
+<style>
+    /* Estilos de la Zona de Arrastre (Dropzone) */
+    .dropzone {
+        border: 2px dashed #BDC3C7;
+        border-radius: 8px;
+        padding: 30px 20px;
+        text-align: center;
+        background-color: #F8F9FA;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-bottom: 15px;
+        position: relative;
+        overflow: hidden;
+        min-height: 120px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+    .dropzone.dragover {
+        background-color: #EBF5FB;
+        border-color: #3498DB;
+    }
+    .dropzone img {
+        max-height: 160px;
+        max-width: 100%;
+        border-radius: 6px;
+        display: none;
+        object-fit: cover;
+    }
+    .dropzone-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        color: #7F8C8D;
+        pointer-events: none;
+    }
+    .dropzone-content i { font-size: 35px; margin-bottom: 10px; color: #3498DB; transition: transform 0.3s; }
+    .dropzone:hover .dropzone-content i { transform: translateY(-5px); }
+</style>
+
+<div class="clientes-container">
+    <div class="clientes-header">
+        <div>
+            <h3><i class="fas fa-box-open"></i> Configuracion de Productos</h3>
+            <p class="text-muted">Gestiona el inventario, costos, precios y la galería visual.</p>
+        </div>
+        <button class="btn-nuevo" onclick="mostrarFormularioProducto()">
+            <i class="fas fa-plus"></i> Nuevo Producto
+        </button>
+    </div>
+    
+    <div class="clientes-content">
+        <!-- Izquierda: Tabla de Inventario -->
+        <div class="tabla-container" style="overflow-x: auto;">
+            <table class="table-venta">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Categoria</th>
+                        <th>Costo</th>
+                        <th>Precio</th>
+                        <th>Stock</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-admin-productos-body">
+                    <tr><td colspan="7" style="text-align: center;">Cargando inventario...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Derecha: Formulario de Registro con Dropzone -->
+        <div class="formulario-container" id="panel-formulario-producto" style="display: none;">
+            <h4 id="titulo-form-producto" style="margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px;">Nuevo Producto</h4>
+            
+            <input type="text" id="prod-nombre" placeholder="Nombre del Producto *" class="input-form">
+            
+            <select id="prod-categoria" class="input-form">
+                <option value="">Seleccione Categoria...</option>
+            </select>
+
+            <div style="display: flex; gap: 10px;">
+                <input type="number" id="prod-costo" placeholder="Costo (C$)" class="input-form" step="0.01">
+                <input type="number" id="prod-precio" placeholder="Precio Venta (C$) *" class="input-form" step="0.01">
+            </div>
+
+            <div style="display: flex; gap: 10px;">
+                <input type="number" id="prod-stock" placeholder="Stock Inicial" class="input-form">
+                <input type="number" id="prod-minimo" placeholder="Stock Minimo" class="input-form">
+            </div>
+            
+            <!-- Zona de Arrastre de Imagen -->
+            <label style="font-size: 12px; font-weight: bold; color: #7F8C8D; margin: 15px 0 5px 0; display: block;">Fotografía del Artículo</label>
+            <div class="dropzone" id="dropzone-imagen" onclick="document.getElementById('prod-imagen-file').click()">
+                <div class="dropzone-content" id="dropzone-text">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <span style="font-weight: bold;">Arrastra y suelta una imagen aquí</span>
+                    <span style="font-size: 11px; margin-top: 5px;">o haz clic para explorar</span>
+                </div>
+                <img id="dropzone-preview" src="" alt="Vista previa">
+            </div>
+            
+            <!-- Inputs ocultos para controlar la subida de archivos -->
+            <input type="file" id="prod-imagen-file" accept="image/png, image/jpeg, image/webp" style="display: none;">
+            <input type="hidden" id="prod-imagen-actual">
+            
+            <textarea id="prod-descripcion" placeholder="Descripcion detallada" class="input-form" style="resize: vertical; min-height: 60px;"></textarea>
+            
+            <div class="panel-botones mt-15">
+                <button class="btn-cancelar" onclick="ocultarFormularioProducto()"><i class="fas fa-times"></i> Cancelar</button>
+                <button class="btn-guardar" onclick="guardarProducto()"><i class="fas fa-save"></i> Guardar</button>
+            </div>
+        </div>
+    </div>
+</div>

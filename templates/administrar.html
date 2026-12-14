@@ -1,0 +1,62 @@
+<div class="admin-container">
+    <!-- Encabezado redondeado blanco -->
+    <div class="admin-header-card">
+        <h3><i class="fas fa-cog"></i> Panel de Administración</h3>
+    </div>
+    
+    <!-- Cuadrícula de módulos -->
+    <div class="admin-grid-4x2">
+        <div class="admin-card card-categoria" onclick="cargarModulo('config_categ')">
+            <div class="icon-circle"><i class="fas fa-folder-open"></i></div>
+            <h4>Config Categoría</h4>
+        </div>
+
+        <div class="admin-card card-producto" onclick="cargarModulo('config_producto')">
+            <div class="icon-circle"><i class="fas fa-shopping-cart"></i></div>
+            <h4>Config Producto</h4>
+        </div>
+
+        <div class="admin-card card-lavado" onclick="cargarModulo('servicios')">
+            <div class="icon-circle"><i class="fas fa-shower"></i></div>
+            <h4>Precios Lavado / Mano de obra</h4>
+        </div>
+
+        <div class="admin-card card-reportes" onclick="cargarModulo('reportes')">
+            <div class="icon-circle"><i class="fas fa-chart-bar"></i></div>
+            <h4>Reportes</h4>
+        </div>
+
+        <div class="admin-card card-proveedores" onclick="cargarModulo('proveedores')">
+            <div class="icon-circle"><i class="fas fa-clipboard-list"></i></div>
+            <h4>Proveedores</h4>
+        </div>
+
+        <div class="admin-card card-clientes" onclick="cargarModulo('clientes')">
+            <div class="icon-circle"><i class="fas fa-user-friends"></i></div>
+            <h4>Clientes</h4>
+        </div>
+
+        <div class="admin-card card-gastos" onclick="cargarModulo('gastos')">
+            <div class="icon-circle"><i class="fas fa-file-invoice-dollar"></i></div>
+            <h4>Gastos</h4>
+        </div>
+
+        <div class="admin-card card-configuracion" onclick="cargarModulo('configuracion')">
+            <div class="icon-circle"><i class="fas fa-cogs"></i></div>
+            <h4>Configuración</h4>
+        </div>
+
+        <!-- NUEVA TARJETA DE USUARIOS -->
+        <div class="admin-card card-usuarios" onclick="cargarModulo('usuarios'); cargarUsuarios();">
+            <div class="icon-circle"><i class="fas fa-user-shield"></i></div>
+            <h4>Usuarios</h4>
+        </div>
+    </div>
+
+    <!-- Botón Volver -->
+    <div class="admin-footer">
+        <button class="btn-volver-inicio" onclick="cargarModulo('inicio')">
+            <i class="fas fa-arrow-left"></i> Volver al Inicio
+        </button>
+    </div>
+</div>

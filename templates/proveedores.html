@@ -1,0 +1,46 @@
+<div class="clientes-container">
+    <div class="clientes-header">
+        <div>
+            <h3><i class="fas fa-truck-loading"></i> Directorio de Proveedores</h3>
+            <p class="text-muted">Gestiona las empresas y contactos que surten el inventario.</p>
+        </div>
+        <button class="btn-nuevo" onclick="mostrarFormularioProveedor()" style="background-color: #2ECC71;">
+            <i class="fas fa-plus"></i> Nuevo Proveedor
+        </button>
+    </div>
+    
+    <div class="clientes-content">
+        <!-- Izquierda: Tabla de Proveedores -->
+        <div class="tabla-container" style="overflow-x: auto;">
+            <table class="table-venta">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Empresa</th>
+                        <th>Vendedor / Contacto</th>
+                        <th>Teléfono</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-admin-proveedores-body">
+                    <tr><td colspan="5" style="text-align: center;">Cargando proveedores...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Derecha: Formulario de Registro -->
+        <div class="formulario-container" id="panel-formulario-proveedor" style="display: none;">
+            <h4 id="titulo-form-proveedor">Nuevo Proveedor</h4>
+            
+            <input type="text" id="prov-empresa" placeholder="Nombre de la Empresa *" class="input-form">
+            <input type="text" id="prov-vendedor" placeholder="Nombre del Vendedor / Contacto *" class="input-form">
+            <input type="text" id="prov-telefono" placeholder="Teléfono de Contacto" class="input-form">
+            <textarea id="prov-direccion" placeholder="Dirección de la Empresa" class="input-form" style="resize: vertical; min-height: 80px;"></textarea>
+            
+            <div class="panel-botones mt-15">
+                <button class="btn-cancelar" onclick="ocultarFormularioProveedor()"><i class="fas fa-times"></i> Cancelar</button>
+                <button class="btn-guardar" onclick="guardarProveedor()"><i class="fas fa-save"></i> Guardar</button>
+            </div>
+        </div>
+    </div>
+</div>

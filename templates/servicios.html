@@ -1,0 +1,56 @@
+<div class="clientes-container">
+    <div class="clientes-header">
+        <div>
+            <h3 style="color: var(--texto-titulo); font-size: 22px; margin: 0;"><i class="fas fa-shower"></i> Precios de Lavado y Servicios</h3>
+            <p style="color: var(--texto-normal); font-size: 14px; margin-top: 5px;">Gestiona las tarifas de mano de obra y lavados.</p>
+        </div>
+        <button class="btn-nuevo" style="background-color: var(--color-acento); color: #1E293B;" onclick="mostrarFormularioServicio()">
+            <i class="fas fa-plus"></i> Nuevo Servicio
+        </button>
+    </div>
+
+    <div class="clientes-content" style="grid-template-columns: 1fr;">
+        <div class="tabla-container">
+            <table class="table-venta">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Servicio</th>
+                        <th>Precio</th>
+                        <th>Descripción</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-servicios-body">
+                    <tr><td colspan="5" style="text-align: center;">Cargando servicios...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="formulario-container" id="panel-formulario-servicio" style="display: none;">
+            <h4 id="titulo-form-servicio" style="color: var(--texto-titulo); margin-bottom: 15px; border-bottom: 1px solid var(--bordes); padding-bottom: 10px;">Nuevo Servicio</h4>
+            
+            <input type="text" id="srv-nombre" class="input-form" placeholder="Nombre del Servicio (Ej: Mano de Obra - Cambio de Aceite)">
+            <input type="number" id="srv-precio" class="input-form" placeholder="Precio (C$)" step="0.01" min="0">
+            
+            <label style="display:block; margin-top: 12px; margin-bottom: 6px; font-size: 13px; color: var(--texto-normal); font-weight: 600;">Fotografía del Servicio</label>
+            <div class="dropzone" id="dropzone-servicio" onclick="document.getElementById('srv-imagen-file').click()">
+                <img id="dropzone-srv-preview" src="" alt="Vista previa">
+                <div class="dropzone-content" id="dropzone-srv-text">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p style="margin:0; font-size: 13px; font-weight: 600;">Haz clic o arrastra una imagen aquí</p>
+                    <span style="font-size: 11px; opacity: 0.7;">PNG, JPG o WEBP</span>
+                </div>
+                <input type="file" id="srv-imagen-file" accept="image/*" style="display: none;">
+                <input type="hidden" id="srv-imagen-actual">
+            </div>
+
+            <textarea id="srv-descripcion" class="input-form" placeholder="Descripción del servicio..." rows="3" style="resize: vertical;"></textarea>
+
+            <div style="display: flex; gap: 10px; margin-top: 15px;">
+                <button class="btn-cancelar" onclick="ocultarFormularioServicio()"><i class="fas fa-times"></i> Cancelar</button>
+                <button class="btn-guardar" onclick="guardarServicio()"><i class="fas fa-save"></i> Guardar</button>
+            </div>
+        </div>
+    </div>
+</div>

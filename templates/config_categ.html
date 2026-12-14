@@ -1,0 +1,33 @@
+<div class="clientes-container">
+    <div class="clientes-header">
+        <div>
+            <h3><i class="fas fa-tags"></i> Configuración de Categorías</h3>
+            <p class="text-muted">Organiza tus productos y servicios por líneas o departamentos.</p>
+        </div>
+        <button class="btn-nuevo" onclick="mostrarFormularioCategoria()" style="background-color: #1ABC9C;">
+            <i class="fas fa-plus"></i> Nueva Categoría
+        </button>
+    </div>
+    
+    <div class="clientes-content">
+        <div class="tabla-container">
+            <table class="table-venta">
+                <thead>
+                    <tr><th>ID</th><th>Nombre</th><th>Descripción</th><th>Acciones</th></tr>
+                </thead>
+                <tbody id="tabla-categorias-body"></tbody>
+            </table>
+        </div>
+
+        <div class="formulario-container" id="panel-formulario-categoria" style="display: none;">
+            <h4>Nueva Categoría</h4>
+            <input type="text" id="cat-nombre" placeholder="Nombre de la Categoría *" class="input-form">
+            <textarea id="cat-descripcion" placeholder="Descripción" class="input-form" style="resize: vertical; min-height: 80px;"></textarea>
+            
+            <div class="panel-botones mt-15">
+                <button class="btn-cancelar" onclick="ocultarFormularioCategoria()"><i class="fas fa-times"></i> Cancelar</button>
+                <button class="btn-guardar" onclick="guardarCategoria()"><i class="fas fa-save"></i> Guardar</button>
+            </div>
+        </div>
+    </div>
+</div>

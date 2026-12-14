@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lubricentro GaroZ | Acceso</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=6.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="/icons/logo.png">
+</head>
+<body>
+    <!-- PANTALLA DE LOGIN -->
+    <div id="login-screen">
+        <!-- EFECTO PLASMA CSS (Fondo derecho) -->
+        <div class="plasma-bg">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+            <div class="blob blob-3"></div>
+        </div>
+        
+        <!-- CAJA DE LOGIN (Recuperada para que todo quede en columna a la derecha) -->
+        <div class="login-box">
+            <div class="logo-container-login">
+                <img src="/icons/logo.png" alt="Logo GaroZ" class="login-logo-img" onerror="this.src='/icons/logo.jpg'">
+            </div>
+            <p class="subtitle">Ingresa tus credenciales para continuar</p>
+                
+            <div class="input-group">
+                <input type="text" id="login-user" placeholder="Usuario" autocomplete="off" onkeypress="handleLoginEnter(event)">
+                <i class="fas fa-user"></i>
+            </div>
+                
+            <div class="input-group" style="margin-bottom: 8px;">
+                <input type="password" id="login-pass" placeholder="Contraseña" onkeypress="handleLoginEnter(event)">
+                <i class="fas fa-lock"></i>
+                <i class="fas fa-eye toggle-password" id="icono-password" onclick="togglePassword()" title="Mostrar/Ocultar contraseña"></i>
+            </div>
+            
+            <!-- Enlace fuera del input-group para no desacomodar el candado ni el ojo -->
+            <a href="#" id="btn-olvide-password">¿Olvidaste tu contraseña?</a>
+                
+            <button class="btn-login" onclick="iniciarSesion()">Ingresar</button>
+            <div id="login-error"><i class="fas fa-exclamation-circle" style="margin-right: 5px;"></i> Credenciales incorrectas.</div>
+            <div class="login-footer">Versión 2.0 &copy; 2026 Lubricentro GaroZ</div>
+        </div>
+    </div>
+    
+    <!-- MODAL DE RECUPERACIÓN (ESTILO CRISTAL) -->
+    <div id="modal-recuperacion" class="modal-overlay-cristal" style="display: none;">
+        <div class="modal-cristal">
+            <h3><i class="fas fa-key" style="color: #60a5fa; margin-right: 8px;"></i>Gestión</h3>
+            <p class="subtitle">¿Qué deseas hacer?</p>
+            
+            <div class="input-group" style="margin-bottom: 15px;">
+                <select id="select-tipo-accion" class="input-cristal">
+                    <option value="recuperar">Recordarme mi contraseña actual</option>
+                    <option value="cambiar">Recibir enlace para cambiar contraseña</option>
+                </select>
+            </div>
+            
+            <p class="subtitle" style="margin-bottom: 10px;">Ingresa tu correo registrado:</p>
+            <div class="input-group" style="margin-bottom: 5px;">
+                <input type="email" id="input-correo-recuperacion" class="input-cristal" placeholder="ejemplo@correo.com" required style="padding-left: 45px;">
+                <i class="fas fa-envelope"></i>
+            </div>
+            
+            <div style="display: flex; gap: 10px; margin-top: 25px;">
+                <button id="btn-cerrar-modal" class="btn-cancelar-cristal">Cancelar</button>
+                <button id="btn-enviar-recuperacion" class="btn-login" style="margin-top: 0; flex: 1;">Enviar</button>
+            </div>
+            <p id="mensaje-recuperacion" style="margin-top: 15px; font-weight: bold; text-align: center; font-size: 13px;"></p>
+        </div>
+    </div>
+
+
+    <!-- APLICACIÓN PRINCIPAL -->
+    <div class="app-container" id="main-app" style="display: none;">
+        
+        <!-- NAVBAR SUPERIOR -->
+        <header class="main-header">
+            <div class="header-left">
+                <h2 class="logo-text">
+                    <img src="/icons/logo.png" alt="Logo GaroZ" class="nav-logo-img" onerror="this.src='/icons/logo.jpg'">
+                </h2>
+            </div>
+            
+<nav class="nav-menu-horizontal">
+    <button class="nav-btn active" data-target="inicio"><i class="fas fa-home"></i> Inicio</button>
+    <button class="nav-btn" data-target="catalogo"><i class="fas fa-box"></i> Catálogo</button>
+    <button class="nav-btn" data-target="carrito"><i class="fas fa-shopping-cart"></i> Venta</button>
+    <button class="nav-btn" data-target="clientes"><i class="fas fa-users"></i> Clientes</button>
+    <button class="nav-btn" data-target="arqueo"><i class="fas fa-cash-register"></i> Arqueo</button>
+    <button class="nav-btn" data-target="reportes"><i class="fas fa-chart-pie"></i> Reportes</button>
+    <button class="nav-btn" data-target="seguros"><i class="fas fa-shield-alt"></i> Seguros</button>
+    <button class="nav-btn" data-target="administrar" id="btn-menu-admin"><i class="fas fa-user-shield"></i> Administrar</button>
+
+    <!-- SWITCH DE MODO OSCURO GLOBAL -->
+    <div class="theme-switch-wrapper" style="display: inline-flex; align-items: center; margin-left: 15px; cursor: pointer;" onclick="toggleDarkMode()" title="Cambiar modo claro / oscuro">
+        <i class="fas fa-sun" id="sun-icon" style="color: #FACC15; font-size: 14px; margin-right: 8px;"></i>
+        <div class="theme-switch" id="theme-switch-track" style="width: 44px; height: 22px; background: rgba(255,255,255,0.25); border-radius: 50px; position: relative; transition: background 0.3s; padding: 2px; box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);">
+            <div class="theme-switch-thumb" id="theme-switch-thumb" style="width: 18px; height: 18px; background: #ffffff; border-radius: 50%; position: absolute; top: 2px; left: 2px; transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 2px 4px rgba(0,0,0,0.2);"></div>
+        </div>
+        <i class="fas fa-moon" id="moon-icon" style="color: #94A3B8; font-size: 14px; margin-left: 8px;"></i>
+    </div>
+</nav>
+
+            <div class="header-right">
+                <div class="user-info">
+                    <span id="lbl-usuario-actual">👤 Equipo</span>
+                    <span id="fecha-actual" class="header-date"></span>
+                </div>
+                <button class="btn-logout" onclick="cerrarSesion()" title="Cerrar Sesión"><i class="fas fa-power-off"></i></button>
+            </div>
+        </header>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="main-content">
+            <div id="contenedor-principal" class="content-area"></div>
+        </main>
+
+        <!-- BOTÓN Y VENTANA DE GAROZ AI -->
+        <button id="btn-flotante-ia" onclick="togglePanelIA()">
+            <i class="fas fa-robot"></i> GaroZ AI
+        </button>
+
+        <div id="panel-chat-ia">
+            <div class="chat-header">
+                <div class="chat-header-info">
+                    <i class="fas fa-microchip chat-header-icon"></i>
+                    <div>
+                        <h4>GaroZ AI</h4>
+                        <span>Asistente en línea</span>
+                    </div>
+                </div>
+                <button class="chat-close-btn" onclick="togglePanelIA()"><i class="fas fa-times"></i></button>
+            </div>
+            
+            <div class="chat-body" id="chat-ia-mensajes">
+                <div class="mensaje-ia" id="msg-bienvenida-ia">
+                    Hola. Soy GaroZ AI. ¿En qué te puedo ayudar a analizar hoy sobre tu inventario o ventas?
+                </div>
+            </div>
+            
+            <div class="chat-footer">
+                <input type="text" id="input-ia" class="chat-input" placeholder="Escribe tu consulta..." onkeypress="handleEnterIA(event)">
+                <button class="btn-enviar-chat" onclick="enviarMensajeIA()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='main.js') }}?v=6.0"></script>
+</body>
+</html> 

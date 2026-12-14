@@ -1,0 +1,53 @@
+<div class="clientes-container">
+    <div class="clientes-header">
+        <div>
+            <h3><i class="fas fa-file-invoice-dollar"></i> Registro de Gastos</h3>
+            <p class="text-muted">Controla las salidas de dinero por operaciones o compras de inventario.</p>
+        </div>
+        <button class="btn-nuevo" onclick="mostrarFormularioGasto()" style="background-color: #DC7633;">
+            <i class="fas fa-plus"></i> Registrar Gasto
+        </button>
+    </div>
+    
+    <div class="clientes-content">
+        <!-- Izquierda: Tabla de Gastos -->
+        <div class="tabla-container" style="overflow-x: auto;">
+            <table class="table-venta">
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Descripción</th>
+                        <th>Tipo</th>
+                        <th>Monto</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-admin-gastos-body">
+                    <tr><td colspan="5" style="text-align: center;">Cargando gastos...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Derecha: Formulario de Registro (Oculto por defecto) -->
+        <div class="formulario-container" id="panel-formulario-gasto" style="display: none;">
+            <h4 id="titulo-form-gasto">Nuevo Gasto</h4>
+            
+            <textarea id="gasto-descripcion" placeholder="Descripción del gasto *" class="input-form" style="resize: vertical; min-height: 80px;"></textarea>
+            
+            <div style="display: flex; gap: 10px;">
+                <input type="number" id="gasto-monto" placeholder="Monto Total (C$) *" class="input-form" step="0.01">
+            </div>
+
+            <!-- Selector para definir si es un gasto operativo o compra de inventario -->
+            <select id="gasto-tipo" class="input-form">
+                <option value="Operativo">Gasto Operativo (Agua, Luz, Salarios)</option>
+                <option value="Inventario">Compra de Inventario (Productos)</option>
+            </select>
+            
+            <div class="panel-botones mt-15">
+                <button class="btn-cancelar" onclick="ocultarFormularioGasto()"><i class="fas fa-times"></i> Cancelar</button>
+                <button class="btn-guardar" onclick="guardarGasto()"><i class="fas fa-save"></i> Guardar</button>
+            </div>
+        </div>
+    </div>
+</div>

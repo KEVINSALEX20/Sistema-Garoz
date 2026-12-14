@@ -1,0 +1,58 @@
+<div class="clientes-container">
+    <div class="clientes-header">
+        <div>
+            <h3><i class="fas fa-users-cog"></i> Gestión de Usuarios</h3>
+            <p class="text-muted">Crea nuevos accesos al sistema y administra sus permisos.</p>
+        </div>
+        <button class="btn-nuevo" onclick="mostrarFormularioUsuario()" style="background-color: #8E44AD;">
+            <i class="fas fa-user-plus"></i> Nuevo Usuario
+        </button>
+    </div>
+    
+    <div class="clientes-content">
+        <!-- Izquierda: Tabla de Usuarios -->
+        <div class="tabla-container" style="overflow-x: auto;">
+            <table class="table-venta">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre Completo</th>
+                        <th>Usuario (Login)</th>
+                        <th>Correo</th>
+                        <th>Rol</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-admin-usuarios-body">
+                    <tr><td colspan="6" style="text-align: center;">Cargando usuarios...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Derecha: Formulario de Registro/Edición (Oculto por defecto) -->
+        <div class="formulario-container" id="panel-formulario-usuario" style="display: none;">
+            <h4 id="titulo-form-usuario">Nuevo Usuario</h4>
+            
+            <input type="hidden" id="usr-id"> 
+            
+            <input type="text" id="usr-nombre" placeholder="Nombre Completo *" class="input-form">
+            <input type="text" id="usr-username" placeholder="Nombre de Usuario (Login) *" class="input-form">
+            <input type="email" id="usr-correo" placeholder="Correo Electrónico" class="input-form">
+            
+            <div class="input-group" style="margin-bottom: 15px;">
+                <input type="password" id="usr-password" placeholder="Contraseña *" class="input-form">
+                <small class="text-muted" id="nota-password" style="display: none;">Deja en blanco para no cambiar la contraseña actual.</small>
+            </div>
+
+            <select id="usr-rol" class="input-form">
+                <option value="Vendedor">Vendedor (Cajero / Operativo)</option>
+                <option value="Administrador">Administrador (Acceso Total)</option>
+            </select>
+            
+            <div class="panel-botones mt-15">
+                <button class="btn-cancelar" onclick="ocultarFormularioUsuario()"><i class="fas fa-times"></i> Cancelar</button>
+                <button class="btn-guardar" onclick="guardarUsuario()"><i class="fas fa-save"></i> Guardar</button>
+            </div>
+        </div>
+    </div>
+</div>

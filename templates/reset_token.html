@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GaroZ | Nueva Contraseña</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="login-screen">
+        <!-- Reutilizamos el efecto plasma CSS -->
+        <div class="plasma-bg">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+            <div class="blob blob-3"></div>
+        </div>
+        
+        <div class="login-box">
+            <div class="logo"><i class="fas fa-lock"></i></div>
+            <h2>Nueva Contraseña</h2>
+            
+            <!-- SI LA ACTUALIZACIÓN FUE EXITOSA -->
+            {% if exito %}
+                <p class="subtitle" style="color: #10B981; font-weight: bold;">¡Tu contraseña ha sido actualizada!</p>
+                
+                <div style="text-align: center; margin: 35px 0;">
+                    <i class="fas fa-circle-notch fa-spin" style="font-size: 40px; color: #60a5fa; margin-bottom: 20px;"></i>
+                    <p style="color: #cbd5e1; font-size: 15px;">
+                        Redirigiendo al inicio de sesión en <strong id="contador" style="color: #ffffff; font-size: 18px;">5</strong> segundos...
+                    </p>
+                </div>
+                
+                <!-- Script que lanza el Toast, hace la cuenta regresiva y redirige -->
+                <script>
+                    function mostrarNotificacionExito(mensaje) {
+                        const toast = document.createElement('div');
+                        toast.style.position = 'fixed';
+                        toast.style.bottom = '20px';
+                        toast.style.right = '20px';
+                        toast.style.backgroundColor = '#ffffff';
+                        toast.style.color = '#1E293B';
+                        toast.style.padding = '14px 24px';
+                        toast.style.borderRadius = '50px';
+                        toast.style.boxShadow = '0 10px 25px -5px rgba(0, 0, 0, 0.15), 0 8px 10px -6px rgba(0, 0, 0, 0.1)';
+                        toast.style.display = 'flex';
+                        toast.style.alignItems = 'center';
+                        toast.style.gap = '12px';
+                        toast.style.fontWeight = '600';
+                        toast.style.fontSize = '14px';
+                        toast.style.zIndex = '9999';
+                        toast.style.transition = 'all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
+                        toast.style.transform = 'translateY(100px)';
+                        toast.style.opacity = '0';
+                        
+                        toast.innerHTML = `<i class="fas fa-check-circle" style="color: #10B981; font-size: 20px;"></i> <span>${mensaje}</span>`;
+                        document.body.appendChild(toast);
+                        
+                        setTimeout(() => { 
+                            toast.style.transform = 'translateY(0)';
+                            toast.style.opacity = '1';
+                        }, 10);
+                    }
+                    
+                    window.onload = function() {
+                        mostrarNotificacionExito("Contraseña actualizada con éxito");
+                        
+                        let tiempoRestante = 5;
+                        const contadorElemento = document.getElementById('contador');
+                        
+                        // Creamos un intervalo que se ejecuta cada 1000 milisegundos (1 segundo)
+                        const intervalo = setInterval(function() {
+                            tiempoRestante--; // Restamos 1 al tiempo
+                            contadorElemento.innerText = tiempoRestante; // Actualizamos el número en pantalla
+                            
+                            // Cuando llega a 0, detenemos el contador y redirigimos
+                            if (tiempoRestante <= 0) {
+                                clearInterval(intervalo);
+                                window.location.href = "{{ url_for('index') }}"; 
+                            }
+                        }, 1000);
+                    };
+                </script>
+                
+            <!-- SI HUBO UN ERROR (ENLACE CADUCADO O INVÁLIDO) -->
+            {% elif error_msg %}
+                <p class="subtitle" style="color: #EF4444; font-weight: bold;"><i class="fas fa-exclamation-triangle"></i> {{ error_msg }}</p>
+                <button onclick="window.location.href='{{ url_for('index') }}'" class="btn-login" style="margin-top: 25px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);">Volver al Inicio</button>
+
+            <!-- SI ES LA PRIMERA VEZ QUE ENTRA AL ENLACE (MUESTRA EL FORMULARIO) -->
+            {% else %}
+                <p class="subtitle">Establece tu nueva credencial de acceso para el sistema</p>
+                
+                <form method="POST" action="">
+                    <div class="input-group">
+                        <input type="password" name="password" placeholder="Ingresa tu nueva contraseña" required 
+                               style="width: 100%; padding: 15px 15px 15px 45px; background-color: rgba(255, 255, 255, 0.1); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 12px; backdrop-filter: blur(4px); font-size: 15px; outline: none;">
+                        <i class="fas fa-key" style="position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: #cbd5e1; font-size: 15px;"></i>
+                    </div>
+                    
+                    <button type="submit" class="btn-login">Actualizar Contraseña</button>
+                </form>
+            {% endif %}
+            
+            <div class="login-footer">Versión 2.0 &copy; 2026 Lubricentro GaroZ</div>
+        </div>
+    </div>
+</body>
+</html>
